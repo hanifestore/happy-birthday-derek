@@ -23,6 +23,16 @@ if (sentenceEnds.length !== 1 || !LINE.endsWith(".")) {
 if (/https?:|www\.|@\w/.test(LINE)) {
   throw new Error("line must not contain links or handles");
 }
+// The deliverable is a single spoken line: reject control characters and
+// unbalanced quotes so the written file can never smuggle a second line
+// or a broken destination-sign quote past the one-sentence gate.
+if (/[\u0000-\u001f\u007f]/.test(LINE)) {
+  throw new Error("line must not contain control characters");
+}
+// Apostrophes (someone's) are not quotes, so check the quoted sign itself.
+if (!LINE.includes("'Happy Birthday, Derek'")) {
+  throw new Error("quoted destination sign must stay intact");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
