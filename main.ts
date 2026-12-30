@@ -6,7 +6,13 @@ import { join } from "node:path";
 const LINE =
   "You waved with both hands, but I was four minutes late and a birthday cake was balanced on someone's knees, so I kept 'Happy Birthday, Derek' off my windshield.";
 
+// The excuse is the bus's own: four minutes late, a named birthday cake
+// balanced on a passenger's knees, and the destination sign it refused to
+// become. One incident, one named object, closing on the windshield.
 // Gate: 1-280 characters, exactly one sentence, no links or handles.
+if (LINE !== LINE.trim() || /\s{2,}/.test(LINE)) {
+  throw new Error("line must not have leading, trailing or double spaces");
+}
 if (LINE.length < 1 || LINE.length > 280) {
   throw new Error(`line length ${LINE.length} outside 1-280 gate`);
 }
